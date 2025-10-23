@@ -51,13 +51,18 @@ export class BunnyCDNClient {
     try {
       const uploadUrl = `${this.getStorageUrl()}/${path}`
       
+      // Convert Buffer to ArrayBuffer for fetch body
+      const arrayBuffer = new ArrayBuffer(buffer.length)
+      const uint8Array = new Uint8Array(arrayBuffer)
+      uint8Array.set(buffer)
+      
       const response = await fetch(uploadUrl, {
         method: 'PUT',
         headers: {
           'AccessKey': this.apiKey,
           'Content-Type': contentType,
         },
-        body: buffer.buffer.slice(buffer.byteOffset, buffer.byteOffset + buffer.byteLength),
+        body: arrayBuffer,
       })
 
       if (!response.ok) {
