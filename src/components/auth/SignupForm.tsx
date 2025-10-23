@@ -1,7 +1,7 @@
 'use client'
 
-import { useState } from 'react'
-import { useAuth } from '@/contexts/AuthContext'
+import { useState, useTransition } from 'react'
+import { signUpAction } from '@/lib/auth-actions'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -9,50 +9,37 @@ import { Loader2, Eye, EyeOff } from 'lucide-react'
 import Link from 'next/link'
 
 export function SignupForm() {
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [confirmPassword, setConfirmPassword] = useState('')
-  const [fullName, setFullName] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [showConfirmPassword, setShowConfirmPassword] = useState(false)
-  const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [success, setSuccess] = useState(false)
+  const [isPending, startTransition] = useTransition()
 
-  const { signUp } = useAuth()
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setLoading(true)
+  const handleSubmit = async (formData: FormData) => {
     setError('')
+    
+    const password = formData.get('password') as string
+    const confirmPassword = formData.get('confirmPassword') as string
 
     if (password !== confirmPassword) {
       setError('Passwords do not match')
-      setLoading(false)
       return
     }
 
     if (password.length < 6) {
       setError('Password must be at least 6 characters long')
-      setLoading(false)
       return
     }
-
-    try {
-      const { error } = await signUp(email, password, {
-        full_name: fullName,
-      })
+    
+    startTransition(async () => {
+      const result = await signUpAction(formData)
       
-      if (error) {
-        setError(error.message)
-      } else {
+      if (result?.error) {
+        setError(result.error)
+      } else if (result?.success) {
         setSuccess(true)
       }
-    } catch {
-      setError('An unexpected error occurred')
-    } finally {
-      setLoading(false)
-    }
+    })
   }
 
   if (success) {
@@ -71,10 +58,6 @@ export function SignupForm() {
           <Button
             onClick={() => {
               setSuccess(false)
-              setEmail('')
-              setPassword('')
-              setConfirmPassword('')
-              setFullName('')
             }}
             variant="outline"
             className="w-full"
@@ -95,16 +78,15 @@ export function SignupForm() {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form action={handleSubmit} className="space-y-4">
           <div>
             <label htmlFor="fullName" className="block text-sm font-medium text-gray-700 mb-1">
               Full Name
             </label>
             <Input
               id="fullName"
+              name="fullName"
               type="text"
-              value={fullName}
-              onChange={(e) => setFullName(e.target.value)}
               required
               placeholder="Enter your full name"
             />
@@ -116,9 +98,8 @@ export function SignupForm() {
             </label>
             <Input
               id="email"
+              name="email"
               type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
               required
               placeholder="Enter your email"
             />
@@ -131,9 +112,8 @@ export function SignupForm() {
             <div className="relative">
               <Input
                 id="password"
+                name="password"
                 type={showPassword ? 'text' : 'password'}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
                 required
                 placeholder="Create a password"
                 minLength={6}
@@ -155,9 +135,8 @@ export function SignupForm() {
             <div className="relative">
               <Input
                 id="confirmPassword"
+                name="confirmPassword"
                 type={showConfirmPassword ? 'text' : 'password'}
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
                 required
                 placeholder="Confirm your password"
                 minLength={6}
@@ -180,10 +159,10 @@ export function SignupForm() {
 
           <Button
             type="submit"
-            disabled={loading}
+            disabled={isPending}
             className="w-full bg-purple-600 hover:bg-purple-700"
           >
-            {loading ? (
+            {isPending ? (
               <>
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                 Creating Account...

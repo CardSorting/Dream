@@ -1,60 +1,29 @@
-'use client'
-
-import { Navigation } from '@/components/navigation'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { useAuth } from '@/contexts/AuthContext'
 import { User, Mail, Calendar, Palette, Video, CreditCard } from 'lucide-react'
-import { useEffect, useState, useCallback } from 'react'
 import { DatabaseService, type UserStats, type RecentGeneration } from '@/lib/database'
+import { getUser } from '@/lib/auth'
+import { ProtectedRoute } from '@/components/ProtectedRoute'
 
-export default function ProfilePage() {
-  const { user } = useAuth()
-  const [userStats, setUserStats] = useState<UserStats | null>(null)
-  const [recentGenerations, setRecentGenerations] = useState<RecentGeneration[]>([])
-  const [loading, setLoading] = useState(true)
-
-  const fetchUserStats = useCallback(async () => {
-    if (!user?.id) return
-
-    try {
-      setLoading(true)
-      const stats = await DatabaseService.getUserStats(user.id)
-      setUserStats(stats)
-
-      const recent = await DatabaseService.getRecentGenerations(user.id, 5)
-      setRecentGenerations(recent)
-    } catch (error) {
-      console.error('Error fetching user stats:', error)
-    } finally {
-      setLoading(false)
-    }
-  }, [user?.id])
-
-  useEffect(() => {
-    if (user) {
-      // Fetch user stats from Supabase
-      fetchUserStats()
-    }
-  }, [user, fetchUserStats])
-
+async function ProfileContent() {
+  const user = await getUser()
+  
   if (!user) {
-    return (
-      <div className="min-h-screen bg-linear-to-br from-purple-50 via-white to-blue-50">
-        <Navigation />
-        <div className="flex items-center justify-center h-96">
-          <div className="text-center">
-            <h1 className="text-2xl font-bold text-gray-900 mb-4">Please sign in</h1>
-            <p className="text-gray-600">You need to be signed in to view your profile.</p>
-          </div>
-        </div>
-      </div>
-    )
+    return null
+  }
+
+  let userStats: UserStats | null = null
+  let recentGenerations: RecentGeneration[] = []
+
+  try {
+    userStats = await DatabaseService.getUserStats(user.id)
+    recentGenerations = await DatabaseService.getRecentGenerations(user.id, 5)
+  } catch (error) {
+    console.error('Error fetching user stats:', error)
   }
 
   return (
     <div className="min-h-screen bg-linear-to-br from-purple-50 via-white to-blue-50">
-      <Navigation />
       
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8">
@@ -284,5 +253,13 @@ export default function ProfilePage() {
         </div>
       </main>
     </div>
+  )
+}
+
+export default function ProfilePage() {
+  return (
+    <ProtectedRoute>
+      <ProfileContent />
+    </ProtectedRoute>
   )
 }

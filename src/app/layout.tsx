@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { AuthProviderWrapper } from "@/components/AuthProviderWrapper";
-import { getServerAuthState } from "@/lib/auth";
+import { ServerNavigation } from "@/components/ServerNavigation";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -24,16 +23,13 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const initialAuthState = await getServerAuthState();
-
   return (
     <html lang="en">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <AuthProviderWrapper initialAuthState={initialAuthState}>
-          {children}
-        </AuthProviderWrapper>
+        <ServerNavigation />
+        {children}
       </body>
     </html>
   );

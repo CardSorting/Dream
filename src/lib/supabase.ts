@@ -1,43 +1,34 @@
 import { createClient, SupabaseClient } from '@supabase/supabase-js'
+import { createServerClient } from '@supabase/ssr'
+import { cookies } from 'next/headers'
+import { NextRequest, NextResponse } from 'next/server'
 
-// Lazy initialization for Supabase clients
-let supabaseInstance: SupabaseClient | null = null
-let supabaseAdminInstance: SupabaseClient | null = null
-
-export const getSupabaseClient = (): SupabaseClient => {
-  if (!supabaseInstance) {
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
-    const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+// Client-side Supabase client (for client components that need it)
+export const createClientSupabaseClient = (): SupabaseClient => {
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  
+  if (!supabaseUrl || !supabaseAnonKey) {
+    const missingVars = []
+    if (!supabaseUrl) missingVars.push('NEXT_PUBLIC_SUPABASE_URL')
+    if (!supabaseAnonKey) missingVars.push('NEXT_PUBLIC_SUPABASE_ANON_KEY')
     
-    if (!supabaseUrl || !supabaseAnonKey) {
-      const missingVars = []
-      if (!supabaseUrl) missingVars.push('NEXT_PUBLIC_SUPABASE_URL')
-      if (!supabaseAnonKey) missingVars.push('NEXT_PUBLIC_SUPABASE_ANON_KEY')
-      
-      const errorMessage = `Missing required environment variables: ${missingVars.join(', ')}. Please create a .env.local file with your Supabase configuration.`
-      console.error(errorMessage)
-      throw new Error(errorMessage)
-    }
-    
-    try {
-      supabaseInstance = createClient(supabaseUrl, supabaseAnonKey, {
-        auth: {
-          persistSession: true,
-          autoRefreshToken: true,
-          detectSessionInUrl: true
-        }
-      })
-    } catch (error) {
-      const errorMessage = `Failed to create Supabase client: ${error instanceof Error ? error.message : 'Unknown error'}`
-      console.error(errorMessage)
-      throw new Error(errorMessage)
-    }
+    const errorMessage = `Missing required environment variables: ${missingVars.join(', ')}. Please create a .env.local file with your Supabase configuration.`
+    console.error(errorMessage)
+    throw new Error(errorMessage)
   }
-  return supabaseInstance
+  
+  return createClient(supabaseUrl, supabaseAnonKey, {
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true
+    }
+  })
 }
 
-// Server-side Supabase client with cookie handling
-export const createServerSupabaseClient = (): SupabaseClient => {
+// Server-side Supabase client with cookie handling for Server Components
+export const createServerSupabaseClient = async (): Promise<SupabaseClient> => {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
   const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
   
@@ -48,15 +39,70 @@ export const createServerSupabaseClient = (): SupabaseClient => {
     
     throw new Error(`Missing required environment variables: ${missingVars.join(', ')}. Please create a .env.local file with your Supabase configuration.`)
   }
-  
-  return createClient(supabaseUrl, supabaseAnonKey, {
-    auth: {
-      persistSession: false,
-      autoRefreshToken: false,
-      detectSessionInUrl: false
-    }
+
+  const cookieStore = await cookies()
+
+  return createServerClient(supabaseUrl, supabaseAnonKey, {
+    cookies: {
+      get(name: string) {
+        return cookieStore.get(name)?.value
+      },
+      set(name: string, value: string, options: Record<string, unknown>) {
+        try {
+          cookieStore.set({ name, value, ...options })
+        } catch {
+          // The `set` method was called from a Server Component.
+          // This can be ignored if you have middleware refreshing
+          // user sessions.
+        }
+      },
+      remove(name: string, options: Record<string, unknown>) {
+        try {
+          cookieStore.set({ name, value: '', ...options })
+        } catch {
+          // The `delete` method was called from a Server Component.
+          // This can be ignored if you have middleware refreshing
+          // user sessions.
+        }
+      },
+    },
   })
 }
+
+// Server-side Supabase client for middleware
+export const createMiddlewareSupabaseClient = (req: NextRequest, res: NextResponse) => {
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  
+  if (!supabaseUrl || !supabaseAnonKey) {
+    throw new Error(`Missing required environment variables: NEXT_PUBLIC_SUPABASE_URL or NEXT_PUBLIC_SUPABASE_ANON_KEY`)
+  }
+
+  return createServerClient(supabaseUrl, supabaseAnonKey, {
+    cookies: {
+      get(name: string) {
+        return req.cookies.get(name)?.value
+      },
+      set(name: string, value: string, options: Record<string, unknown>) {
+        res.cookies.set({
+          name,
+          value,
+          ...options,
+        })
+      },
+      remove(name: string, options: Record<string, unknown>) {
+        res.cookies.set({
+          name,
+          value: '',
+          ...options,
+        })
+      },
+    },
+  })
+}
+
+// Lazy initialization for admin client
+let supabaseAdminInstance: SupabaseClient | null = null
 
 export const getSupabaseAdminClient = (): SupabaseClient => {
   if (!supabaseAdminInstance) {

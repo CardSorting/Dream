@@ -10,7 +10,7 @@ export interface AuthState {
 
 export async function getServerAuthState(): Promise<AuthState> {
   try {
-    const supabase = createServerSupabaseClient()
+    const supabase = await createServerSupabaseClient()
     
     const { data: { session }, error } = await supabase.auth.getSession()
     
@@ -38,5 +38,27 @@ export async function getServerAuthState(): Promise<AuthState> {
       loading: false,
       error: err instanceof Error ? err.message : 'Authentication service unavailable. Please check your configuration.'
     }
+  }
+}
+
+export async function getUser(): Promise<User | null> {
+  try {
+    const supabase = await createServerSupabaseClient()
+    const { data: { user } } = await supabase.auth.getUser()
+    return user
+  } catch (error) {
+    console.error('Error getting user:', error)
+    return null
+  }
+}
+
+export async function getSession(): Promise<Session | null> {
+  try {
+    const supabase = await createServerSupabaseClient()
+    const { data: { session } } = await supabase.auth.getSession()
+    return session
+  } catch (error) {
+    console.error('Error getting session:', error)
+    return null
   }
 }

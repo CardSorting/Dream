@@ -1,7 +1,7 @@
 'use client'
 
-import { useState } from 'react'
-import { useAuth } from '@/contexts/AuthContext'
+import { useState, useTransition } from 'react'
+import { resetPasswordAction } from '@/lib/auth-actions'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -9,31 +9,22 @@ import { Loader2, ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 
 export function ForgotPasswordForm() {
-  const [email, setEmail] = useState('')
-  const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [success, setSuccess] = useState(false)
+  const [isPending, startTransition] = useTransition()
 
-  const { resetPassword } = useAuth()
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setLoading(true)
+  const handleSubmit = async (formData: FormData) => {
     setError('')
-
-    try {
-      const { error } = await resetPassword(email)
+    
+    startTransition(async () => {
+      const result = await resetPasswordAction(formData)
       
-      if (error) {
-        setError(error.message)
-      } else {
+      if (result?.error) {
+        setError(result.error)
+      } else if (result?.success) {
         setSuccess(true)
       }
-    } catch {
-      setError('An unexpected error occurred')
-    } finally {
-      setLoading(false)
-    }
+    })
   }
 
   if (success) {
@@ -53,7 +44,6 @@ export function ForgotPasswordForm() {
             <Button
               onClick={() => {
                 setSuccess(false)
-                setEmail('')
               }}
               variant="outline"
               className="w-full"
@@ -81,16 +71,15 @@ export function ForgotPasswordForm() {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form action={handleSubmit} className="space-y-4">
           <div>
             <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
               Email
             </label>
             <Input
               id="email"
+              name="email"
               type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
               required
               placeholder="Enter your email address"
             />
@@ -104,10 +93,10 @@ export function ForgotPasswordForm() {
 
           <Button
             type="submit"
-            disabled={loading}
+            disabled={isPending}
             className="w-full bg-purple-600 hover:bg-purple-700"
           >
-            {loading ? (
+            {isPending ? (
               <>
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                 Sending Reset Link...
