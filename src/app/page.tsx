@@ -1,4 +1,3 @@
-import { Navigation } from '@/components/navigation'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Palette, Video, Zap, Sparkles } from 'lucide-react'
@@ -7,7 +6,6 @@ import Link from 'next/link'
 export default function Home() {
   return (
     <div className="min-h-screen bg-linear-to-br from-purple-50 via-white to-blue-50">
-      <Navigation />
       
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Hero Section */}
