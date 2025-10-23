@@ -1,0 +1,284 @@
+'use client'
+
+import { useState } from 'react'
+import { Navigation } from '@/components/navigation'
+import { ProtectedRoute } from '@/components/ProtectedRoute'
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Loader2, Download, RefreshCw, Play } from 'lucide-react'
+
+export default function VideoPage() {
+  const [prompt, setPrompt] = useState('')
+  const [isGenerating, setIsGenerating] = useState(false)
+  const [jobId, setJobId] = useState<string | null>(null)
+  const [videoUrl, setVideoUrl] = useState<string | null>(null)
+  const [error, setError] = useState<string | null>(null)
+
+  const handleGenerate = async () => {
+    if (!prompt.trim()) {
+      setError('Please enter a prompt')
+      return
+    }
+
+    setIsGenerating(true)
+    setError(null)
+    setVideoUrl(null)
+    setJobId(null)
+
+    try {
+      const response = await fetch('/api/generate-video', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          prompt,
+          options: {
+            duration: 4,
+            fps: 24,
+            resolution: '1280x720',
+          },
+        }),
+      })
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(data.error || 'Failed to start video generation')
+      }
+
+      setJobId(data.data.job_id)
+      // Start polling for status
+      pollVideoStatus(data.data.job_id)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to start video generation')
+      setIsGenerating(false)
+    }
+  }
+
+  const pollVideoStatus = async (jobId: string) => {
+    const pollInterval = setInterval(async () => {
+      try {
+        const response = await fetch(`/api/generate-video?job_id=${jobId}`)
+        const data = await response.json()
+
+        if (!response.ok) {
+          throw new Error(data.error || 'Failed to check video status')
+        }
+
+        if (data.data.status === 'completed') {
+          setVideoUrl(data.data.video_url)
+          setIsGenerating(false)
+          clearInterval(pollInterval)
+        } else if (data.data.status === 'failed') {
+          setError('Video generation failed')
+          setIsGenerating(false)
+          clearInterval(pollInterval)
+        }
+        // Continue polling if status is 'processing'
+      } catch (err) {
+        setError(err instanceof Error ? err.message : 'Failed to check video status')
+        setIsGenerating(false)
+        clearInterval(pollInterval)
+      }
+    }, 5000) // Poll every 5 seconds
+
+    // Stop polling after 10 minutes
+    setTimeout(() => {
+      clearInterval(pollInterval)
+      if (!videoUrl) {
+        setError('Video generation timed out. Please try again.')
+        setIsGenerating(false)
+      }
+    }, 600000)
+  }
+
+  const handleDownload = () => {
+    if (videoUrl) {
+      const link = document.createElement('a')
+      link.href = videoUrl
+      link.download = `dreambees-video-${Date.now()}.mp4`
+      document.body.appendChild(link)
+      link.click()
+      document.body.removeChild(link)
+    }
+  }
+
+  return (
+    <ProtectedRoute>
+      <div className="min-h-screen bg-linear-to-br from-purple-50 via-white to-blue-50">
+        <Navigation />
+      
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="text-center mb-8">
+          <h1 className="text-4xl font-bold text-gray-900 mb-4">
+            Generate AI Videos
+          </h1>
+          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            Transform your text prompts into dynamic video content with our advanced AI video generation technology.
+          </p>
+        </div>
+
+        <div className="grid lg:grid-cols-2 gap-8">
+          {/* Input Section */}
+          <Card>
+            <CardHeader>
+              <CardTitle>Describe Your Video</CardTitle>
+              <CardDescription>
+                Enter a detailed description of the video you want to create
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div>
+                <label htmlFor="prompt" className="block text-sm font-medium text-gray-700 mb-2">
+                  Video Prompt
+                </label>
+                <textarea
+                  id="prompt"
+                  value={prompt}
+                  onChange={(e) => setPrompt(e.target.value)}
+                  placeholder="A beautiful sunset over the ocean with waves gently crashing on the shore, time-lapse, cinematic..."
+                  className="w-full h-32 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent resize-none"
+                />
+              </div>
+
+              <div className="grid grid-cols-3 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                    Duration
+                  </label>
+                  <Input value="4s" readOnly />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                    FPS
+                  </label>
+                  <Input value="24" readOnly />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                    Resolution
+                  </label>
+                  <Input value="1280x720" readOnly />
+                </div>
+              </div>
+
+              {error && (
+                <div className="p-3 bg-red-50 border border-red-200 rounded-md">
+                  <p className="text-sm text-red-600">{error}</p>
+                </div>
+              )}
+
+              {jobId && (
+                <div className="p-3 bg-blue-50 border border-blue-200 rounded-md">
+                  <p className="text-sm text-blue-600">
+                    Job ID: {jobId} - Video generation in progress...
+                  </p>
+                </div>
+              )}
+
+              <Button
+                onClick={handleGenerate}
+                disabled={isGenerating || !prompt.trim()}
+                className="w-full bg-purple-600 hover:bg-purple-700"
+              >
+                {isGenerating ? (
+                  <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    Generating Video...
+                  </>
+                ) : (
+                  'Generate Video'
+                )}
+              </Button>
+            </CardContent>
+          </Card>
+
+          {/* Output Section */}
+          <Card>
+            <CardHeader>
+              <CardTitle>Generated Video</CardTitle>
+              <CardDescription>
+                Your AI-generated video will appear here
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="aspect-video bg-gray-100 rounded-lg flex items-center justify-center">
+                {isGenerating ? (
+                  <div className="text-center">
+                    <Loader2 className="h-12 w-12 animate-spin text-purple-600 mx-auto mb-4" />
+                    <p className="text-gray-600">Creating your video...</p>
+                    <p className="text-sm text-gray-500 mt-2">This may take a few minutes</p>
+                  </div>
+                ) : videoUrl ? (
+                  <div className="relative w-full h-full">
+                    <video
+                      src={videoUrl}
+                      controls
+                      className="w-full h-full object-cover rounded-lg"
+                    />
+                    <div className="absolute top-2 right-2 flex gap-2">
+                      <Button
+                        size="sm"
+                        variant="secondary"
+                        onClick={handleDownload}
+                        className="bg-white/90 hover:bg-white"
+                      >
+                        <Download className="h-4 w-4" />
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="secondary"
+                        onClick={() => setVideoUrl(null)}
+                        className="bg-white/90 hover:bg-white"
+                      >
+                        <RefreshCw className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="text-center text-gray-500">
+                    <Play className="h-12 w-12 mx-auto mb-4 text-gray-400" />
+                    <p>No video generated yet</p>
+                    <p className="text-sm">Enter a prompt and click generate</p>
+                  </div>
+                )}
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Tips Section */}
+        <Card className="mt-8">
+          <CardHeader>
+            <CardTitle>Video Generation Tips</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="grid md:grid-cols-2 gap-4">
+              <div>
+                <h4 className="font-medium text-gray-900 mb-2">Good Video Prompts Include:</h4>
+                <ul className="text-sm text-gray-600 space-y-1">
+                  <li>• Movement and motion descriptions</li>
+                  <li>• Camera movements (zoom, pan, etc.)</li>
+                  <li>• Lighting changes or effects</li>
+                  <li>• Scene transitions</li>
+                  <li>• Cinematic quality keywords</li>
+                </ul>
+              </div>
+              <div>
+                <h4 className="font-medium text-gray-900 mb-2">Example Prompts:</h4>
+                <ul className="text-sm text-gray-600 space-y-1">
+                  <li>• "Ocean waves crashing on rocks, time-lapse, cinematic"</li>
+                  <li>• "Forest path with sunlight filtering through trees, camera moving forward"</li>
+                  <li>• "City traffic at night, neon lights reflecting on wet streets"</li>
+                </ul>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </main>
+      </div>
+    </ProtectedRoute>
+  )
+}
