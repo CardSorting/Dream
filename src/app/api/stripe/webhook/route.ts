@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { stripeUtils } from '@/lib/stripe'
-import { supabaseAdmin } from '@/lib/supabase'
+import { getSupabaseAdminClient } from '@/lib/supabase'
 import { DatabaseService } from '@/lib/database'
 import Stripe from 'stripe'
 
@@ -67,6 +67,7 @@ export async function POST(request: NextRequest) {
         })
 
         // Update user subscription status
+        const supabaseAdmin = getSupabaseAdminClient()
         const { data: user } = await supabaseAdmin
           .from('users')
           .select('id')
@@ -96,7 +97,8 @@ export async function POST(request: NextRequest) {
         })
 
         // Update user subscription status
-        const { data: user } = await supabaseAdmin
+        const supabaseAdmin2 = getSupabaseAdminClient()
+        const { data: user } = await supabaseAdmin2
           .from('users')
           .select('id')
           .eq('stripe_customer_id', subscription.customer)
@@ -116,7 +118,8 @@ export async function POST(request: NextRequest) {
         const invoice = event.data.object as Stripe.Invoice
         
         // Update user subscription status
-        const { data: user } = await supabaseAdmin
+        const supabaseAdmin3 = getSupabaseAdminClient()
+        const { data: user } = await supabaseAdmin3
           .from('users')
           .select('id')
           .eq('stripe_customer_id', invoice.customer)

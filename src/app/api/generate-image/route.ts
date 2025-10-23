@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { redisUtils } from '@/lib/redis'
-import { supabase } from '@/lib/supabase'
+import { getSupabaseClient } from '@/lib/supabase'
 import { DatabaseService } from '@/lib/database'
 
 export async function POST(request: NextRequest) {
@@ -17,6 +17,7 @@ export async function POST(request: NextRequest) {
     const token = authHeader.split(' ')[1]
     
     // Verify the JWT token
+    const supabase = getSupabaseClient()
     const { data: { user }, error: authError } = await supabase.auth.getUser(token)
     
     if (authError || !user) {

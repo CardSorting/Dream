@@ -1,4 +1,4 @@
-import { supabase, supabaseAdmin } from './supabase'
+import { getSupabaseClient, getSupabaseAdminClient } from './supabase'
 import type { Database } from './types/supabase'
 
 type Tables = Database['public']['Tables']
@@ -31,6 +31,7 @@ export interface RecentGeneration {
 export class DatabaseService {
   // User operations
   static async getUserProfile(userId: string): Promise<User | null> {
+    const supabase = getSupabaseClient()
     const { data, error } = await supabase
       .from('users')
       .select('*')
@@ -46,6 +47,7 @@ export class DatabaseService {
   }
 
   static async updateUserProfile(userId: string, updates: Partial<User>): Promise<boolean> {
+    const supabase = getSupabaseClient()
     const { error } = await supabase
       .from('users')
       .update(updates)
@@ -67,6 +69,7 @@ export class DatabaseService {
       if (!user) return null
 
       // Get current usage period
+      const supabase = getSupabaseClient()
       const { data: usageData, error: usageError } = await supabase
         .rpc('get_current_usage_period', { user_uuid: userId })
 
@@ -108,6 +111,7 @@ export class DatabaseService {
     options?: Record<string, unknown>
     job_id?: string
   }): Promise<string | null> {
+    const supabase = getSupabaseClient()
     const { data, error } = await supabase
       .from('generations')
       .insert(generation)
@@ -136,6 +140,7 @@ export class DatabaseService {
       video_duration_seconds?: number
     }
   ): Promise<boolean> {
+    const supabase = getSupabaseClient()
     const { error } = await supabase
       .from('generations')
       .update(updates)
@@ -150,6 +155,7 @@ export class DatabaseService {
   }
 
   static async getRecentGenerations(userId: string, limit: number = 10): Promise<RecentGeneration[]> {
+    const supabase = getSupabaseClient()
     const { data, error } = await supabase
       .from('generations')
       .select('id, type, prompt, status, result_url, created_at, completed_at')
@@ -167,6 +173,7 @@ export class DatabaseService {
 
   // Usage tracking operations
   static async canUserGenerateContent(userId: string, contentType: 'image' | 'video'): Promise<boolean> {
+    const supabase = getSupabaseClient()
     const { data, error } = await supabase
       .rpc('can_user_generate_content', {
         user_uuid: userId,
@@ -186,6 +193,7 @@ export class DatabaseService {
     contentType: 'image' | 'video',
     creditsUsed: number = 1
   ): Promise<boolean> {
+    const supabase = getSupabaseClient()
     const { error } = await supabase
       .rpc('increment_usage_counter', {
         user_uuid: userId,
@@ -215,6 +223,7 @@ export class DatabaseService {
     trial_end?: string
     metadata?: Record<string, unknown>
   }): Promise<boolean> {
+    const supabaseAdmin = getSupabaseAdminClient()
     const { error } = await supabaseAdmin
       .from('subscriptions')
       .insert(subscription)
@@ -238,6 +247,7 @@ export class DatabaseService {
       metadata?: Record<string, unknown>
     }
   ): Promise<boolean> {
+    const supabaseAdmin = getSupabaseAdminClient()
     const { error } = await supabaseAdmin
       .from('subscriptions')
       .update(updates)
@@ -263,6 +273,7 @@ export class DatabaseService {
       trial_end_date?: string
     }
   ): Promise<boolean> {
+    const supabaseAdmin = getSupabaseAdminClient()
     const { error } = await supabaseAdmin
       .from('users')
       .update(updates)
