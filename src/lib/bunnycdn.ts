@@ -89,7 +89,7 @@ export class BunnyCDNClient {
     }
   }
 
-  async listFiles(path: string = ''): Promise<any[]> {
+  async listFiles(path: string = ''): Promise<unknown[]> {
     try {
       const listUrl = `${this.getStorageUrl()}/${path}`
       

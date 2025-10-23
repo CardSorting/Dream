@@ -1,7 +1,6 @@
 import Redis from 'ioredis'
 
 const redis = new Redis(process.env.REDIS_URL!, {
-  retryDelayOnFailover: 100,
   maxRetriesPerRequest: 3,
 })
 
@@ -19,7 +18,7 @@ export const redisUtils = {
     }
   },
 
-  async set(key: string, value: any, ttl?: number) {
+  async set(key: string, value: unknown, ttl?: number) {
     try {
       const stringValue = JSON.stringify(value)
       if (ttl) {

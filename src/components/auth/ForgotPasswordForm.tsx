@@ -29,7 +29,7 @@ export function ForgotPasswordForm() {
       } else {
         setSuccess(true)
       }
-    } catch (err) {
+    } catch {
       setError('An unexpected error occurred')
     } finally {
       setLoading(false)
@@ -42,7 +42,7 @@ export function ForgotPasswordForm() {
         <CardHeader className="text-center">
           <CardTitle className="text-2xl">Check Your Email</CardTitle>
           <CardDescription>
-            We've sent you a password reset link
+            We&apos;ve sent you a password reset link
           </CardDescription>
         </CardHeader>
         <CardContent className="text-center">
@@ -77,7 +77,7 @@ export function ForgotPasswordForm() {
       <CardHeader className="text-center">
         <CardTitle className="text-2xl">Reset Password</CardTitle>
         <CardDescription>
-          Enter your email address and we'll send you a link to reset your password
+          Enter your email address and we&apos;ll send you a link to reset your password
         </CardDescription>
       </CardHeader>
       <CardContent>

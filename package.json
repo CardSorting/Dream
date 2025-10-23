@@ -6,7 +6,8 @@
     "dev": "next dev --webpack",
     "build": "next build --webpack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "deploy": "fly deploy"
   },
   "dependencies": {
     "@stripe/stripe-js": "^8.1.0",

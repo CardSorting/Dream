@@ -269,9 +269,9 @@ export default function VideoPage() {
               <div>
                 <h4 className="font-medium text-gray-900 mb-2">Example Prompts:</h4>
                 <ul className="text-sm text-gray-600 space-y-1">
-                  <li>• "Ocean waves crashing on rocks, time-lapse, cinematic"</li>
-                  <li>• "Forest path with sunlight filtering through trees, camera moving forward"</li>
-                  <li>• "City traffic at night, neon lights reflecting on wet streets"</li>
+                  <li>• &quot;Ocean waves crashing on rocks, time-lapse, cinematic&quot;</li>
+                  <li>• &quot;Forest path with sunlight filtering through trees, camera moving forward&quot;</li>
+                  <li>• &quot;City traffic at night, neon lights reflecting on wet streets&quot;</li>
                 </ul>
               </div>
             </div>

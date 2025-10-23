@@ -1,7 +1,7 @@
 import { Navigation } from '@/components/navigation'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Palette, Video, Zap, Globe, Sparkles, Users } from 'lucide-react'
+import { Palette, Video, Zap, Sparkles } from 'lucide-react'
 import Link from 'next/link'
 
 export default function Home() {

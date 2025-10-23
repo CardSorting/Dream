@@ -48,7 +48,7 @@ export function SignupForm() {
       } else {
         setSuccess(true)
       }
-    } catch (err) {
+    } catch {
       setError('An unexpected error occurred')
     } finally {
       setLoading(false)
@@ -61,7 +61,7 @@ export function SignupForm() {
         <CardHeader className="text-center">
           <CardTitle className="text-2xl">Check Your Email</CardTitle>
           <CardDescription>
-            We've sent you a confirmation link to verify your account
+            We&apos;ve sent you a confirmation link to verify your account
           </CardDescription>
         </CardHeader>
         <CardContent className="text-center">

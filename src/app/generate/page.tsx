@@ -215,9 +215,9 @@ export default function GeneratePage() {
               <div>
                 <h4 className="font-medium text-gray-900 mb-2">Example Prompts:</h4>
                 <ul className="text-sm text-gray-600 space-y-1">
-                  <li>• "A serene mountain landscape at dawn, digital art, highly detailed"</li>
-                  <li>• "Portrait of a wise wizard, oil painting style, dramatic lighting"</li>
-                  <li>• "Futuristic cityscape, cyberpunk aesthetic, neon lights"</li>
+                  <li>• &quot;A serene mountain landscape at dawn, digital art, highly detailed&quot;</li>
+                  <li>• &quot;Portrait of a wise wizard, oil painting style, dramatic lighting&quot;</li>
+                  <li>• &quot;Futuristic cityscape, cyberpunk aesthetic, neon lights&quot;</li>
                 </ul>
               </div>
             </div>

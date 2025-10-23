@@ -3,9 +3,9 @@ import type { Database } from './types/supabase'
 
 type Tables = Database['public']['Tables']
 type User = Tables['users']['Row']
-type Generation = Tables['generations']['Row']
-type Subscription = Tables['subscriptions']['Row']
-type UsageTracking = Tables['usage_tracking']['Row']
+// type Generation = Tables['generations']['Row']
+// type Subscription = Tables['subscriptions']['Row']
+// type UsageTracking = Tables['usage_tracking']['Row']
 
 export interface UserStats {
   imagesGenerated: number
@@ -105,7 +105,7 @@ export class DatabaseService {
     user_id: string
     type: 'image' | 'video'
     prompt: string
-    options?: any
+    options?: Record<string, unknown>
     job_id?: string
   }): Promise<string | null> {
     const { data, error } = await supabase
@@ -213,7 +213,7 @@ export class DatabaseService {
     current_period_end: string
     trial_start?: string
     trial_end?: string
-    metadata?: any
+    metadata?: Record<string, unknown>
   }): Promise<boolean> {
     const { error } = await supabaseAdmin
       .from('subscriptions')
@@ -235,7 +235,7 @@ export class DatabaseService {
       current_period_end?: string
       cancel_at_period_end?: boolean
       canceled_at?: string
-      metadata?: any
+      metadata?: Record<string, unknown>
     }
   ): Promise<boolean> {
     const { error } = await supabaseAdmin

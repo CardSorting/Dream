@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { stripe, stripeUtils, STRIPE_PRICES } from '@/lib/stripe'
+import { stripeUtils, STRIPE_PRICES } from '@/lib/stripe'
 
 export async function POST(request: NextRequest) {
   try {
