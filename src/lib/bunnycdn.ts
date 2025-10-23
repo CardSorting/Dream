@@ -57,7 +57,7 @@ export class BunnyCDNClient {
           'AccessKey': this.apiKey,
           'Content-Type': contentType,
         },
-        body: buffer,
+        body: buffer.buffer.slice(buffer.byteOffset, buffer.byteOffset + buffer.byteLength),
       })
 
       if (!response.ok) {
