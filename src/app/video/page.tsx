@@ -116,7 +116,7 @@ export default function VideoPage() {
           <h1 className="text-4xl font-bold text-gray-900 mb-4">
             Generate AI Videos
           </h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          <p className="text-lg text-gray-700 max-w-2xl mx-auto">
             Transform your text prompts into dynamic video content with our advanced AI video generation technology.
           </p>
         </div>
@@ -132,7 +132,7 @@ export default function VideoPage() {
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
-                <label htmlFor="prompt" className="block text-sm font-medium text-gray-700 mb-2">
+                <label htmlFor="prompt" className="block text-sm font-medium text-gray-800 mb-2">
                   Video Prompt
                 </label>
                 <textarea
@@ -146,19 +146,19 @@ export default function VideoPage() {
 
               <div className="grid grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-sm font-medium text-gray-800 mb-1">
                     Duration
                   </label>
                   <Input value="4s" readOnly />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-sm font-medium text-gray-800 mb-1">
                     FPS
                   </label>
                   <Input value="24" readOnly />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-sm font-medium text-gray-800 mb-1">
                     Resolution
                   </label>
                   <Input value="1280x720" readOnly />
@@ -209,8 +209,8 @@ export default function VideoPage() {
                 {isGenerating ? (
                   <div className="text-center">
                     <Loader2 className="h-12 w-12 animate-spin text-purple-600 mx-auto mb-4" />
-                    <p className="text-gray-600">Creating your video...</p>
-                    <p className="text-sm text-gray-500 mt-2">This may take a few minutes</p>
+                    <p className="text-gray-700">Creating your video...</p>
+                    <p className="text-sm text-gray-600 mt-2">This may take a few minutes</p>
                   </div>
                 ) : videoUrl ? (
                   <div className="relative w-full h-full">
@@ -259,7 +259,7 @@ export default function VideoPage() {
             <div className="grid md:grid-cols-2 gap-4">
               <div>
                 <h4 className="font-medium text-gray-900 mb-2">Good Video Prompts Include:</h4>
-                <ul className="text-sm text-gray-600 space-y-1">
+                <ul className="text-sm text-gray-700 space-y-1">
                   <li>• Movement and motion descriptions</li>
                   <li>• Camera movements (zoom, pan, etc.)</li>
                   <li>• Lighting changes or effects</li>
@@ -269,7 +269,7 @@ export default function VideoPage() {
               </div>
               <div>
                 <h4 className="font-medium text-gray-900 mb-2">Example Prompts:</h4>
-                <ul className="text-sm text-gray-600 space-y-1">
+                <ul className="text-sm text-gray-700 space-y-1">
                   <li>• &quot;Ocean waves crashing on rocks, time-lapse, cinematic&quot;</li>
                   <li>• &quot;Forest path with sunlight filtering through trees, camera moving forward&quot;</li>
                   <li>• &quot;City traffic at night, neon lights reflecting on wet streets&quot;</li>

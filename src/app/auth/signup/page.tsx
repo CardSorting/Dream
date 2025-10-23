@@ -16,7 +16,7 @@ export default function SignupPage() {
             </div>
           </div>
           <h1 className="text-2xl font-bold text-gray-900">DreamBees Art</h1>
-          <p className="text-gray-600 mt-2">Join thousands of creators making amazing AI art</p>
+          <p className="text-gray-700 mt-2">Join thousands of creators making amazing AI art</p>
         </div>
         
         <SignupForm />

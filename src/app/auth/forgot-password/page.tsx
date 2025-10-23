@@ -16,7 +16,7 @@ export default function ForgotPasswordPage() {
             </div>
           </div>
           <h1 className="text-2xl font-bold text-gray-900">DreamBees Art</h1>
-          <p className="text-gray-600 mt-2">Reset your password to continue creating</p>
+          <p className="text-gray-700 mt-2">Reset your password to continue creating</p>
         </div>
         
         <ForgotPasswordForm />

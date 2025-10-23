@@ -106,17 +106,17 @@ export default function PricingPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-blue-50 relative overflow-hidden">
+    <div className="min-h-screen bg-gradient-nature relative overflow-hidden">
       {/* Background decorative elements */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-purple-100/20 via-transparent to-transparent"></div>
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_var(--tw-gradient-stops))] from-blue-100/20 via-transparent to-transparent"></div>
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-honey-gold/20 via-transparent to-transparent"></div>
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_var(--tw-gradient-stops))] from-pollen-yellow/20 via-transparent to-transparent"></div>
       
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10">
         <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">
+          <h1 className="text-4xl font-bold text-bee-black mb-4">
             Choose Your Plan
           </h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          <p className="text-lg text-bee-black-light max-w-2xl mx-auto">
             Select the perfect plan for your AI art generation needs. 
             All plans include access to our advanced ComfyUI and video generation features.
           </p>
@@ -126,11 +126,11 @@ export default function PricingPage() {
           {plans.map((plan) => (
             <Card 
               key={plan.name} 
-              className={`relative ${plan.popular ? 'border-purple-500 shadow-lg scale-105' : ''}`}
+              className={`relative hover:shadow-honeycomb animate-bee-hover ${plan.popular ? 'border-honey-gold shadow-honeycomb scale-105' : ''}`}
             >
               {plan.popular && (
                 <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
-                  <div className="bg-purple-600 text-white px-3 py-1 rounded-full text-sm font-medium flex items-center gap-1">
+                  <div className="bg-gradient-honey text-wing-white px-bee-md py-1 rounded-bee-2xl text-sm font-medium flex items-center gap-1 shadow-soft">
                     <Star className="h-3 w-3" />
                     Popular
                   </div>
@@ -140,8 +140,8 @@ export default function PricingPage() {
               <CardHeader className="text-center">
                 <CardTitle className="text-xl">{plan.name}</CardTitle>
                 <div className="mt-4">
-                  <span className="text-4xl font-bold text-gray-900">{plan.price}</span>
-                  <span className="text-gray-600">{plan.period}</span>
+                  <span className="text-4xl font-bold text-bee-black">{plan.price}</span>
+                  <span className="text-bee-black-light">{plan.period}</span>
                 </div>
                 <CardDescription className="mt-2">{plan.description}</CardDescription>
               </CardHeader>
@@ -150,18 +150,18 @@ export default function PricingPage() {
                 <ul className="space-y-3 mb-6">
                   {plan.features.map((feature, index) => (
                     <li key={index} className="flex items-start gap-2">
-                      <Check className="h-4 w-4 text-green-600 mt-0.5 shrink-0" />
-                      <span className="text-sm text-gray-600">{feature}</span>
+                      <Check className="h-4 w-4 text-leaf-green mt-0.5 shrink-0" />
+                      <span className="text-sm text-bee-black-light">{feature}</span>
                     </li>
                   ))}
                 </ul>
                 
                 <Button
                   onClick={() => handleSubscribe(plan.priceId)}
-                  className={`w-full ${
+                  className={`w-full animate-bee-bounce ${
                     plan.popular 
-                      ? 'bg-purple-600 hover:bg-purple-700' 
-                      : 'bg-gray-900 hover:bg-gray-800'
+                      ? 'bg-gradient-honey hover:shadow-honeycomb' 
+                      : 'bg-bee-black hover:bg-bee-black-dark'
                   }`}
                 >
                   {plan.popular ? (
@@ -180,46 +180,46 @@ export default function PricingPage() {
 
         {/* FAQ Section */}
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl font-bold text-gray-900 text-center mb-8">
+          <h2 className="text-3xl font-bold text-bee-black text-center mb-8">
             Frequently Asked Questions
           </h2>
           
           <div className="grid md:grid-cols-2 gap-8">
             <div>
-              <h3 className="font-medium text-gray-900 mb-2">
+              <h3 className="font-medium text-bee-black mb-2">
                 Can I change my plan anytime?
               </h3>
-              <p className="text-sm text-gray-600">
+              <p className="text-sm text-bee-black-light">
                 Yes, you can upgrade or downgrade your plan at any time. 
                 Changes take effect immediately and billing is prorated.
               </p>
             </div>
             
             <div>
-              <h3 className="font-medium text-gray-900 mb-2">
+              <h3 className="font-medium text-bee-black mb-2">
                 What payment methods do you accept?
               </h3>
-              <p className="text-sm text-gray-600">
+              <p className="text-sm text-bee-black-light">
                 We accept all major credit cards through Stripe. 
                 We also support PayPal for select plans.
               </p>
             </div>
             
             <div>
-              <h3 className="font-medium text-gray-900 mb-2">
+              <h3 className="font-medium text-bee-black mb-2">
                 Is there a free trial?
               </h3>
-              <p className="text-sm text-gray-600">
+              <p className="text-sm text-bee-black-light">
                 Yes! All plans come with a 7-day free trial. 
                 No credit card required to start.
               </p>
             </div>
             
             <div>
-              <h3 className="font-medium text-gray-900 mb-2">
+              <h3 className="font-medium text-bee-black mb-2">
                 Can I cancel anytime?
               </h3>
-              <p className="text-sm text-gray-600">
+              <p className="text-sm text-bee-black-light">
                 Absolutely. You can cancel your subscription at any time 
                 and continue using the service until the end of your billing period.
               </p>

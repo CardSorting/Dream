@@ -16,7 +16,7 @@ export default function LoginPage() {
             </div>
           </div>
           <h1 className="text-2xl font-bold text-gray-900">DreamBees Art</h1>
-          <p className="text-gray-600 mt-2">Welcome back to your creative workspace</p>
+          <p className="text-gray-700 mt-2">Welcome back to your creative workspace</p>
         </div>
         
         <LoginForm />

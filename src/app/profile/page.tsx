@@ -33,7 +33,7 @@ async function ProfileContent() {
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10">
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900 mb-2">Profile</h1>
-          <p className="text-gray-600">Manage your account and view your activity</p>
+          <p className="text-gray-700">Manage your account and view your activity</p>
         </div>
 
         <div className="grid lg:grid-cols-3 gap-8">
@@ -57,20 +57,20 @@ async function ProfileContent() {
                     <h3 className="font-medium text-gray-900">
                       {user.user_metadata?.full_name || 'User'}
                     </h3>
-                    <p className="text-sm text-gray-600">{user.email}</p>
+                    <p className="text-sm text-gray-700">{user.email}</p>
                   </div>
                 </div>
 
                 <div className="space-y-2">
                   <div className="flex items-center space-x-2 text-sm">
                     <Mail className="h-4 w-4 text-gray-400" />
-                    <span className="text-gray-600">
+                    <span className="text-gray-700">
                       {user.email_confirmed_at ? 'Email verified' : 'Email not verified'}
                     </span>
                   </div>
                   <div className="flex items-center space-x-2 text-sm">
                     <Calendar className="h-4 w-4 text-gray-400" />
-                    <span className="text-gray-600">
+                    <span className="text-gray-700">
                       Joined {new Date(user.created_at).toLocaleDateString()}
                     </span>
                   </div>
@@ -97,7 +97,7 @@ async function ProfileContent() {
                       <p className="text-2xl font-bold text-gray-900">
                         {loading ? '...' : userStats?.imagesGenerated || 0}
                       </p>
-                      <p className="text-sm text-gray-600">
+                      <p className="text-sm text-gray-700">
                         Images Generated
                         {userStats && (
                           <span className="text-xs text-gray-500 ml-1">
@@ -120,7 +120,7 @@ async function ProfileContent() {
                       <p className="text-2xl font-bold text-gray-900">
                         {loading ? '...' : userStats?.videosGenerated || 0}
                       </p>
-                      <p className="text-sm text-gray-600">
+                      <p className="text-sm text-gray-700">
                         Videos Generated
                         {userStats && (
                           <span className="text-xs text-gray-500 ml-1">
@@ -143,7 +143,7 @@ async function ProfileContent() {
                       <p className="text-lg font-bold text-gray-900">
                         {loading ? '...' : userStats?.subscriptionPlan || 'Free'}
                       </p>
-                      <p className="text-sm text-gray-600">Subscription</p>
+                      <p className="text-sm text-gray-700">Subscription</p>
                     </div>
                   </div>
                 </CardContent>
@@ -193,7 +193,7 @@ async function ProfileContent() {
                               {generation.status}
                             </span>
                           </p>
-                          <p className="text-sm text-gray-600">&ldquo;{generation.prompt}&rdquo;</p>
+                          <p className="text-sm text-gray-700">&ldquo;{generation.prompt}&rdquo;</p>
                         </div>
                         <span className="text-sm text-gray-500">
                           {new Date(generation.created_at).toLocaleDateString()}

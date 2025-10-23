@@ -15,7 +15,7 @@ export async function ServerNavigation() {
           <div className="flex items-center">
             <Link href="/" className="flex items-center space-x-2">
               <Palette className="h-8 w-8 text-purple-600" />
-              <span className="font-bold text-xl text-gray-900">DreamBees Art</span>
+              <span className="font-bold text-xl text-gray-800">DreamBees Art</span>
             </Link>
           </div>
           

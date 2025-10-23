@@ -67,17 +67,17 @@ export default function GeneratePage() {
 
   return (
     <ProtectedRoute>
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-blue-50 relative overflow-hidden">
+    <div className="min-h-screen bg-gradient-nature relative overflow-hidden">
       {/* Background decorative elements */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-purple-100/20 via-transparent to-transparent"></div>
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_var(--tw-gradient-stops))] from-blue-100/20 via-transparent to-transparent"></div>
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-honey-gold/20 via-transparent to-transparent"></div>
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_var(--tw-gradient-stops))] from-pollen-yellow/20 via-transparent to-transparent"></div>
       
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10">
         <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">
+          <h1 className="text-4xl font-bold text-bee-black mb-4">
             Generate AI Art
           </h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          <p className="text-lg text-bee-black-light max-w-2xl mx-auto">
             Create stunning AI-generated images with just a text prompt. 
             Let your imagination run wild!
           </p>
@@ -85,7 +85,7 @@ export default function GeneratePage() {
 
         <div className="grid lg:grid-cols-2 gap-8">
           {/* Input Section */}
-          <Card>
+          <Card className="hover:shadow-honeycomb animate-bee-hover">
             <CardHeader>
               <CardTitle>Describe Your Vision</CardTitle>
               <CardDescription>
@@ -94,7 +94,7 @@ export default function GeneratePage() {
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
-                <label htmlFor="prompt" className="block text-sm font-medium text-gray-700 mb-2">
+                <label htmlFor="prompt" className="block text-sm font-medium text-bee-black mb-2">
                   Image Prompt
                 </label>
                 <textarea
@@ -102,27 +102,27 @@ export default function GeneratePage() {
                   value={prompt}
                   onChange={(e) => setPrompt(e.target.value)}
                   placeholder="A majestic dragon flying over a crystal lake at sunset, digital art, highly detailed..."
-                  className="w-full h-32 px-3 py-2 border border-input/50 bg-background/80 backdrop-blur-sm rounded-lg focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent resize-none shadow-soft transition-all duration-200 focus:shadow-medium"
+                  className="w-full h-32 px-bee-md py-2 border border-input/50 bg-background/80 backdrop-blur-sm rounded-bee-lg focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent resize-none shadow-soft animate-bee-hover focus:shadow-medium"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-sm font-medium text-bee-black mb-1">
                     Width
                   </label>
-                  <Input value="1024" readOnly />
+                  <Input value="1024" readOnly className="rounded-bee-md" />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-sm font-medium text-bee-black mb-1">
                     Height
                   </label>
-                  <Input value="1024" readOnly />
+                  <Input value="1024" readOnly className="rounded-bee-md" />
                 </div>
               </div>
 
               {error && (
-                <div className="p-3 bg-red-50/80 backdrop-blur-sm border border-red-200/50 rounded-lg shadow-soft">
+                <div className="p-bee-md bg-red-50/80 backdrop-blur-sm border border-red-200/50 rounded-bee-lg shadow-soft">
                   <p className="text-sm text-red-600">{error}</p>
                 </div>
               )}
@@ -130,7 +130,7 @@ export default function GeneratePage() {
               <Button
                 onClick={handleGenerate}
                 disabled={isGenerating || !prompt.trim()}
-                className="w-full bg-purple-600 hover:bg-purple-700"
+                className="w-full bg-gradient-honey hover:shadow-honeycomb animate-bee-bounce"
               >
                 {isGenerating ? (
                   <>
@@ -145,7 +145,7 @@ export default function GeneratePage() {
           </Card>
 
           {/* Output Section */}
-          <Card>
+          <Card className="hover:shadow-honeycomb animate-bee-hover">
             <CardHeader>
               <CardTitle>Generated Image</CardTitle>
               <CardDescription>
@@ -153,18 +153,18 @@ export default function GeneratePage() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="aspect-square bg-gradient-to-br from-gray-50 to-gray-100 rounded-lg flex items-center justify-center border border-gray-200/50 shadow-soft">
+              <div className="aspect-square bg-gradient-wings rounded-bee-lg flex items-center justify-center border border-wing-white-dark/50 shadow-soft">
                 {isGenerating ? (
                   <div className="text-center">
-                    <Loader2 className="h-12 w-12 animate-spin text-purple-600 mx-auto mb-4" />
-                    <p className="text-gray-600">Creating your masterpiece...</p>
+                    <Loader2 className="h-12 w-12 animate-bee-loading text-honey-gold mx-auto mb-4" />
+                    <p className="text-bee-black-light">Creating your masterpiece...</p>
                   </div>
                 ) : generatedImage ? (
                   <div className="relative w-full h-full">
                     <img
                       src={generatedImage}
                       alt="Generated artwork"
-                      className="w-full h-full object-cover rounded-lg"
+                      className="w-full h-full object-cover rounded-bee-lg"
                     />
                     <div className="absolute top-2 right-2 flex gap-2">
                       <Button
@@ -186,7 +186,7 @@ export default function GeneratePage() {
                     </div>
                   </div>
                 ) : (
-                  <div className="text-center text-gray-500">
+                  <div className="text-center text-bee-black-light">
                     <p>No image generated yet</p>
                     <p className="text-sm">Enter a prompt and click generate</p>
                   </div>
@@ -197,15 +197,15 @@ export default function GeneratePage() {
         </div>
 
         {/* Tips Section */}
-        <Card className="mt-8">
+        <Card className="mt-8 hover:shadow-honeycomb animate-bee-hover">
           <CardHeader>
             <CardTitle>Tips for Better Results</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="grid md:grid-cols-2 gap-4">
               <div>
-                <h4 className="font-medium text-gray-900 mb-2">Good Prompts Include:</h4>
-                <ul className="text-sm text-gray-600 space-y-1">
+                <h4 className="font-medium text-bee-black mb-2">Good Prompts Include:</h4>
+                <ul className="text-sm text-bee-black-light space-y-1">
                   <li>• Detailed descriptions of the subject</li>
                   <li>• Art style (digital art, oil painting, etc.)</li>
                   <li>• Lighting and mood (sunset, dramatic, etc.)</li>
@@ -214,8 +214,8 @@ export default function GeneratePage() {
                 </ul>
               </div>
               <div>
-                <h4 className="font-medium text-gray-900 mb-2">Example Prompts:</h4>
-                <ul className="text-sm text-gray-600 space-y-1">
+                <h4 className="font-medium text-bee-black mb-2">Example Prompts:</h4>
+                <ul className="text-sm text-bee-black-light space-y-1">
                   <li>• &quot;A serene mountain landscape at dawn, digital art, highly detailed&quot;</li>
                   <li>• &quot;Portrait of a wise wizard, oil painting style, dramatic lighting&quot;</li>
                   <li>• &quot;Futuristic cityscape, cyberpunk aesthetic, neon lights&quot;</li>
