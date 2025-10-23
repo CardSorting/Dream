@@ -14,18 +14,23 @@ async function ProfileContent() {
 
   let userStats: UserStats | null = null
   let recentGenerations: RecentGeneration[] = []
+  let loading = false
 
   try {
     userStats = await DatabaseService.getUserStats(user.id)
     recentGenerations = await DatabaseService.getRecentGenerations(user.id, 5)
   } catch (error) {
     console.error('Error fetching user stats:', error)
+    loading = true
   }
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-purple-50 via-white to-blue-50">
+    <div className="min-h-screen bg-linear-to-br from-purple-50 via-white to-blue-50 relative overflow-hidden">
+      {/* Background decorative elements */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,var(--tw-gradient-stops))] from-purple-100/20 via-transparent to-transparent"></div>
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,var(--tw-gradient-stops))] from-blue-100/20 via-transparent to-transparent"></div>
       
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10">
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900 mb-2">Profile</h1>
           <p className="text-gray-600">Manage your account and view your activity</p>

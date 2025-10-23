@@ -106,9 +106,12 @@ export default function VideoPage() {
 
   return (
     <ProtectedRoute>
-    <div className="min-h-screen bg-linear-to-br from-purple-50 via-white to-blue-50">
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-blue-50 relative overflow-hidden">
+      {/* Background decorative elements */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-purple-100/20 via-transparent to-transparent"></div>
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_var(--tw-gradient-stops))] from-blue-100/20 via-transparent to-transparent"></div>
       
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10">
         <div className="text-center mb-8">
           <h1 className="text-4xl font-bold text-gray-900 mb-4">
             Generate AI Videos
@@ -137,7 +140,7 @@ export default function VideoPage() {
                   value={prompt}
                   onChange={(e) => setPrompt(e.target.value)}
                   placeholder="A beautiful sunset over the ocean with waves gently crashing on the shore, time-lapse, cinematic..."
-                  className="w-full h-32 px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent resize-none"
+                  className="w-full h-32 px-3 py-2 border border-input/50 bg-background/80 backdrop-blur-sm rounded-lg focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent resize-none shadow-soft transition-all duration-200 focus:shadow-medium"
                 />
               </div>
 
@@ -163,13 +166,13 @@ export default function VideoPage() {
               </div>
 
               {error && (
-                <div className="p-3 bg-red-50 border border-red-200 rounded-md">
+                <div className="p-3 bg-red-50/80 backdrop-blur-sm border border-red-200/50 rounded-lg shadow-soft">
                   <p className="text-sm text-red-600">{error}</p>
                 </div>
               )}
 
               {jobId && (
-                <div className="p-3 bg-blue-50 border border-blue-200 rounded-md">
+                <div className="p-3 bg-blue-50/80 backdrop-blur-sm border border-blue-200/50 rounded-lg shadow-soft">
                   <p className="text-sm text-blue-600">
                     Job ID: {jobId} - Video generation in progress...
                   </p>
@@ -202,7 +205,7 @@ export default function VideoPage() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="aspect-video bg-gray-100 rounded-lg flex items-center justify-center">
+              <div className="aspect-video bg-gradient-to-br from-gray-50 to-gray-100 rounded-lg flex items-center justify-center border border-gray-200/50 shadow-soft">
                 {isGenerating ? (
                   <div className="text-center">
                     <Loader2 className="h-12 w-12 animate-spin text-purple-600 mx-auto mb-4" />
@@ -221,7 +224,7 @@ export default function VideoPage() {
                         size="sm"
                         variant="secondary"
                         onClick={handleDownload}
-                        className="bg-white/90 hover:bg-white"
+                        className="bg-white/95 backdrop-blur-sm hover:bg-white shadow-soft hover:shadow-medium"
                       >
                         <Download className="h-4 w-4" />
                       </Button>
@@ -229,7 +232,7 @@ export default function VideoPage() {
                         size="sm"
                         variant="secondary"
                         onClick={() => setVideoUrl(null)}
-                        className="bg-white/90 hover:bg-white"
+                        className="bg-white/95 backdrop-blur-sm hover:bg-white shadow-soft hover:shadow-medium"
                       >
                         <RefreshCw className="h-4 w-4" />
                       </Button>
