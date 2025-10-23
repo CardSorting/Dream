@@ -1,10 +1,21 @@
 import Stripe from 'stripe'
 import { loadStripe } from '@stripe/stripe-js'
 
-// Server-side Stripe instance
-export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
-  apiVersion: '2024-06-20',
-})
+// Server-side Stripe instance - lazy initialization
+let stripeInstance: Stripe | null = null
+
+export const getStripeInstance = (): Stripe => {
+  if (!stripeInstance) {
+    const secretKey = process.env.STRIPE_SECRET_KEY
+    if (!secretKey) {
+      throw new Error('STRIPE_SECRET_KEY environment variable is not set')
+    }
+    stripeInstance = new Stripe(secretKey, {
+      apiVersion: '2025-09-30.clover',
+    })
+  }
+  return stripeInstance
+}
 
 // Client-side Stripe instance
 export const getStripe = () => {
@@ -25,6 +36,7 @@ export type StripePriceId = keyof typeof STRIPE_PRICES
 export const stripeUtils = {
   async createCheckoutSession(priceId: string, userId: string, successUrl: string, cancelUrl: string) {
     try {
+      const stripe = getStripeInstance()
       const session = await stripe.checkout.sessions.create({
         payment_method_types: ['card'],
         line_items: [
@@ -49,6 +61,7 @@ export const stripeUtils = {
 
   async createPortalSession(customerId: string, returnUrl: string) {
     try {
+      const stripe = getStripeInstance()
       const session = await stripe.billingPortal.sessions.create({
         customer: customerId,
         return_url: returnUrl,
@@ -62,6 +75,7 @@ export const stripeUtils = {
 
   verifyWebhookSignature(payload: string | Buffer, signature: string) {
     try {
+      const stripe = getStripeInstance()
       const webhook = stripe.webhooks.constructEvent(
         payload,
         signature,
